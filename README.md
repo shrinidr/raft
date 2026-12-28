@@ -1,11 +1,11 @@
 # Raft Consensus in Go
 
-An implementation of the [Raft consensus protocol](https://raft.github.io/raft.pdf):
+An implementation of the [Raft consensus protocol](https://raft.github.io/raft.pdf) with
 leader election and log replication for a fault-tolerant replicated state machine.
-Raft peers talk only over RPC. The included `labrpc` network can delay, reorder
-and drop messages, and partition or crash servers, to simulate real-world failures.
+Raft peers talk only over RPC, which includes `labrpc` network delay, reordering
+and dropping messages, and partitioning or crashing servers, to simulate real-world failures.
 
-## What it implements
+## Implementation
 
 - **Leader election:** randomized election timeouts in the 400-500ms range and 120ms
   heartbeats, within a 10 heartbeats/sec budget. A new leader takes over within
